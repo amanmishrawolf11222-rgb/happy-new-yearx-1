@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love You 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 45px 30px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+      z-index: 2;
+      animation: pop 1s ease;
+    }
+
+    h1 {
+      color: #ff2f6e;
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #ff7a00;
+      font-size: 1.5em;
+      margin: 0;
+    }
+
+    .emojis {
+      font-size: 2.2em;
+      margin-top: 12px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: absolute;
+      top: -10%;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Lovee you my lubby dubby 💖</h1>
+    <p>Happy New Year ✨</p>
+    <div class="emojis">😘💋💞</div>
+  </div>
+
+  <!-- Hearts -->
+  <script>
+    const hearts = ["💖", "💕", "💘", "💗", "😘", "💋"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
